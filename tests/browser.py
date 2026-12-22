@@ -1,0 +1,40 @@
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from playwright.sync_api import sync_playwright, expect
+import os
+root=Path(__file__).resolve().parents[1]
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=root))
+Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}/'
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True,executable_path=os.getenv('CHROMIUM_PATH'),channel=os.getenv('PLAYWRIGHT_CHANNEL'))
+        page=browser.new_page(viewport={'width':1440,'height':1120})
+        errors=[]; external=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('request',lambda req:external.append(req.url) if not req.url.startswith(url) else None)
+        page.goto(url)
+        expect(page.locator('.project')).to_have_count(10)
+        page.get_by_role('button',name='Applied ML',exact=True).click()
+        expect(page.locator('.project')).to_have_count(4)
+        page.get_by_role('searchbox').fill('queue')
+        expect(page.get_by_text('No matching projects.')).to_be_visible()
+        page.get_by_role('button',name='Clear filters').click()
+        expect(page.locator('.project')).to_have_count(10)
+        page.get_by_role('searchbox').fill('queuelab')
+        expect(page.locator('.project')).to_have_count(1)
+        assert page.get_by_role('link',name='Open QueueLab live demo').get_attribute('href')=='https://bsse23-060.github.io/queuelab/'
+        page.get_by_role('searchbox').fill('')
+        expect(page.locator('.project')).to_have_count(10)
+        if os.getenv('CAPTURE')=='1':
+            (root/'docs').mkdir(exist_ok=True)
+            page.screenshot(path=root/'docs'/'preview.png',full_page=False)
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        assert not errors,errors
+        assert not external,external
+        browser.close()
+finally:server.shutdown()
+print('Browser: ten cards, category filtering, search, clear filters, verified link and mobile width passed.')

@@ -1,0 +1,13 @@
+# Engineering Lab · Portfolio catalogue
+
+A single lightweight index of the public engineering portfolio projects. Search or filter by discipline; open each interactive demo or its source and evaluation documentation. Thumbnails are screenshots of the actual generated applications. No external runtime dependencies, analytics or private information.
+
+[Live catalogue](https://bsse23-060.github.io/portfolio-lab/) · [GitHub profile](https://github.com/bsse23-060)
+
+![Live catalogue preview](docs/preview.png)
+
+Each linked project contains its own methodology, reproducible results, CI and limitations. The initial implementations are AI-assisted study/portfolio prototypes; the catalogue makes no independent authorship, deployment, or real-world performance claims. Metrics are qualified by their test scope.
+
+Run locally: `python -m http.server 4180 --bind 127.0.0.1` and open http://127.0.0.1:4180. Run `npm test` to verify unique project slugs, canonical links, local screenshots and data structure. No compilation or paid service required. Optional browser test: `python -m pip install playwright==1.62.0`, `python -m playwright install chromium`, then `python tests/browser.py`; CI runs both suites.
+
+The catalogue uses an original publication-style layout inspired by project directories, with accessible category filters and local screenshot assets. Code viewable; no separate code license selected.

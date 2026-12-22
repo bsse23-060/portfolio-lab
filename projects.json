@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "glyphlens",
+    "title": "GlyphLens",
+    "category": "Applied ML",
+    "summary": "Draw digits, compare logistic regression and a compact neural network, and inspect misclassifications in a real held-out image gallery.",
+    "tech": [
+      "Python",
+      "scikit-learn",
+      "JS inference"
+    ],
+    "result": "97.1% neural model accuracy",
+    "scope": "450 held-out UCI digit images; internal stratified split, not validated on arbitrary freehand drawings.",
+    "repo": "https://github.com/bsse23-060/glyphlens/",
+    "demo": "https://bsse23-060.github.io/glyphlens/",
+    "thumbnail": "./assets/glyphlens.png"
+  },
+  {
+    "slug": "demandcast",
+    "title": "DemandCast",
+    "category": "Applied ML",
+    "summary": "An interactive bike rental forecast explorer with chronological model selection, lagged features and an empirical residual envelope.",
+    "tech": [
+      "Python",
+      "Ridge regression",
+      "Time series"
+    ],
+    "result": "1.8% lower MAE than yesterday",
+    "scope": "184 historical UCI holdout days; modest improvement, not a contemporary or calibrated forecasting service.",
+    "repo": "https://github.com/bsse23-060/demandcast/",
+    "demo": "https://bsse23-060.github.io/demandcast/",
+    "thumbnail": "./assets/demandcast.png"
+  },
+  {
+    "slug": "modelshift",
+    "title": "ModelShift",
+    "category": "Applied ML",
+    "summary": "A frozen-classifier drift laboratory comparing population stability, real outcome metrics and delayed labels across matched synthetic regimes.",
+    "tech": [
+      "Logistic regression",
+      "PSI",
+      "JavaScript"
+    ],
+    "result": "30-point concept-only accuracy drop",
+    "scope": "Synthetic reference: 77.4% accuracy; concept-only 47.4% with identical stable inputs. No external validation.",
+    "repo": "https://github.com/bsse23-060/modelshift/",
+    "demo": "https://bsse23-060.github.io/modelshift/",
+    "thumbnail": "./assets/modelshift.png"
+  },
+  {
+    "slug": "rubriclens",
+    "title": "RubricLens",
+    "category": "Applied ML",
+    "summary": "Criterion-level short-answer support scoring, reference retrieval, feature explanations and review decisions with an exportable audit trail.",
+    "tech": [
+      "NLP",
+      "BM25",
+      "Logistic regression"
+    ],
+    "result": "82.2% main holdout; 55.0% stress audit",
+    "scope": "Small synthetic benchmark; stress cases expose failures and no result is a validated final grade.",
+    "repo": "https://github.com/bsse23-060/rubriclens/",
+    "demo": "https://bsse23-060.github.io/rubriclens/",
+    "thumbnail": "./assets/rubriclens.png"
+  },
+  {
+    "slug": "routescope",
+    "title": "RouteScope",
+    "category": "Systems & IoT",
+    "summary": "Edit a routing topology, compare Dijkstra with synchronous distance vectors and introduce link failures to observe convergence.",
+    "tech": [
+      "Graph algorithms",
+      "SVG",
+      "JavaScript"
+    ],
+    "result": "106 preset source/destination pairs agree",
+    "scope": "Synthetic weighted graphs; tests include 40 seeded graphs. Not a full OSPF or RIP protocol simulator.",
+    "repo": "https://github.com/bsse23-060/routescope/",
+    "demo": "https://bsse23-060.github.io/routescope/",
+    "thumbnail": "./assets/routescope.png"
+  },
+  {
+    "slug": "streamguard",
+    "title": "StreamGuard",
+    "category": "Systems & IoT",
+    "summary": "Replay four fictional IoT signals, inject simulated faults and inspect online anomaly scoring, transport timeouts and alarm hysteresis.",
+    "tech": [
+      "Median/MAD",
+      "Streaming",
+      "JavaScript"
+    ],
+    "result": "91.7% point-level F1",
+    "scope": "Single labeled synthetic fixture, 542 scored readings; separate episode behaviour and no real-world deployment evidence.",
+    "repo": "https://github.com/bsse23-060/streamguard/",
+    "demo": "https://bsse23-060.github.io/streamguard/",
+    "thumbnail": "./assets/streamguard.png"
+  },
+  {
+    "slug": "queuelab",
+    "title": "QueueLab",
+    "category": "Backend & QA",
+    "summary": "A durable local SQLite job queue with atomic claims, lease fencing, idempotency, retry backoff and a time-travel transaction replay.",
+    "tech": [
+      "Python",
+      "SQLite WAL",
+      "Concurrency"
+    ],
+    "result": "11 tests; 12-way claim race",
+    "scope": "Synthetic operations and persisted audit events; SQLite one-writer constraints, no exactly-once external-side-effect guarantee.",
+    "repo": "https://github.com/bsse23-060/queuelab/",
+    "demo": "https://bsse23-060.github.io/queuelab/",
+    "thumbnail": "./assets/queuelab.png"
+  },
+  {
+    "slug": "contractforge",
+    "title": "ContractForge",
+    "category": "Backend & QA",
+    "summary": "An API contract workbench for validating synthetic exchanges, negative regression cases and directional schema changes.",
+    "tech": [
+      "Node.js",
+      "JSON validation",
+      "Testing"
+    ],
+    "result": "12/12 expected fixture verdicts",
+    "scope": "Deliberately constructed examples; custom JSON Schema-inspired subset, not full OpenAPI compliance or a live scanner.",
+    "repo": "https://github.com/bsse23-060/contractforge/",
+    "demo": "https://bsse23-060.github.io/contractforge/",
+    "thumbnail": "./assets/contractforge.png"
+  },
+  {
+    "slug": "lineagelab",
+    "title": "LineageLab",
+    "category": "Data engineering",
+    "summary": "Trace a two-source CSV pipeline through validation, duplicate quarantine, foreign-key matching, lineage and guarded joins.",
+    "tech": [
+      "ETL",
+      "Data quality",
+      "JavaScript"
+    ],
+    "result": "23 source rows → 11 mart rows",
+    "scope": "Invented retail fixture: seven cross-table quarantines, one unmatched order; no real business data.",
+    "repo": "https://github.com/bsse23-060/lineagelab/",
+    "demo": "https://bsse23-060.github.io/lineagelab/",
+    "thumbnail": "./assets/lineagelab.png"
+  },
+  {
+    "slug": "timeweave",
+    "title": "TimeWeave",
+    "category": "Optimization",
+    "summary": "Compare greedy timetabling with bounded exact branch-and-bound search, adjust constraints and inspect a conflict-free weekly schedule.",
+    "tech": [
+      "Constraint search",
+      "Branch and bound",
+      "JavaScript"
+    ],
+    "result": "Greedy 2/3 vs exact 3/3 in trap",
+    "scope": "Small synthetic timetable; actual optimality/infeasibility proofs only within the declared model and search budget.",
+    "repo": "https://github.com/bsse23-060/timeweave/",
+    "demo": "https://bsse23-060.github.io/timeweave/",
+    "thumbnail": "./assets/timeweave.png"
+  }
+]
