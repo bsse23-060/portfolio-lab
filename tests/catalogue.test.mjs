@@ -3,3 +3,5 @@ test('unique complete projects with local screenshots and canonical GitHub URLs'
 test('all card claims are qualified by scope',()=>{for(const x of p)assert.ok(x.scope.length>30);});
 
 test('each project names a meaningful improvement and exact source revision',()=>{assert.equal(p.length,10);for(const x of p){assert.ok(x.update.length>35);assert.match(x.revision,/^[a-f0-9]{40}$/);}});
+
+test('every card offers a concrete experiment',()=>{for(const x of p)assert.ok(x.try.length>40);});

@@ -15,3 +15,9 @@ The catalogue uses an original publication-style layout inspired by project dire
 ## Project revisions
 
 Each card links to the project source and live demo plus the exact tested improvement commit. The change descriptions identify real implemented features, not contribution count or personal authorship. Data and benchmark scope remain explicit.
+
+## Guided experiments
+
+Three entry paths group projects by practical questions; every card provides a concrete interaction to try before reading the technical evidence. Category/search filters persist in the URL for sharing. The design follows selected guidance on visible labels and pointer target size. Automated mobile and keyboard checks demonstrate specific behaviors, not full WCAG conformance.
+
+References: [GitHub portfolio and README guidance](https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume), [W3C WCAG 2.2 target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum), [W3C labels and instructions](https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions).

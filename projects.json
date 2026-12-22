@@ -15,7 +15,8 @@
     "demo": "https://bsse23-060.github.io/glyphlens/",
     "thumbnail": "./assets/glyphlens.png",
     "update": "Keyboard-accessible digit editor; per-class precision, recall and support.",
-    "revision": "75b0a10b2eb6722c4f2974c2793170148cc6898f"
+    "revision": "75b0a10b2eb6722c4f2974c2793170148cc6898f",
+    "try": "Draw a digit or load a held-out example; compare the two classifiers and inspect a misclassification."
   },
   {
     "slug": "demandcast",
@@ -33,7 +34,8 @@
     "demo": "https://bsse23-060.github.io/demandcast/",
     "thumbnail": "./assets/demandcast.png",
     "update": "Monthly error and block-bootstrap audit: intervals span zero, so the modest mean advantage is uncertain.",
-    "revision": "a72c1bd0e2c3d8300ef0faa683950b4dc17b2869"
+    "revision": "a72c1bd0e2c3d8300ef0faa683950b4dc17b2869",
+    "try": "Compare forecasts against yesterday in a difficult month; inspect uncertainty in the average improvement."
   },
   {
     "slug": "modelshift",
@@ -51,7 +53,8 @@
     "demo": "https://bsse23-060.github.io/modelshift/",
     "thumbnail": "./assets/modelshift.png",
     "update": "Brier score, expected calibration error and reliability bins; current outcome quality hidden when labels are delayed.",
-    "revision": "26f9a5b9ff85b632b81ab43f42ee5ca9f939088c"
+    "revision": "26f9a5b9ff85b632b81ab43f42ee5ca9f939088c",
+    "try": "Compare stable data with concept shift; hide outcome labels to see monitoring blind spots."
   },
   {
     "slug": "rubriclens",
@@ -69,7 +72,8 @@
     "demo": "https://bsse23-060.github.io/rubriclens/",
     "thumbnail": "./assets/rubriclens.png",
     "update": "Resume local assessment reports; recompute model outputs and reviewer completion totals instead of trusting saved scores.",
-    "revision": "63049f93a54cdbdebb40ba1fa9fd696a2ed7bcbd"
+    "revision": "63049f93a54cdbdebb40ba1fa9fd696a2ed7bcbd",
+    "try": "Assess a sample answer, inspect one criterion explanation, and compare main and stress-test results."
   },
   {
     "slug": "routescope",
@@ -87,7 +91,8 @@
     "demo": "https://bsse23-060.github.io/routescope/",
     "thumbnail": "./assets/routescope.png",
     "update": "Poison reverse failure comparison: plain 12 rounds / 9 looping rounds vs 3 / 0 in the matched example.",
-    "revision": "eb31c959c7bcc1d7f9f78ee45e52efee69afce65"
+    "revision": "eb31c959c7bcc1d7f9f78ee45e52efee69afce65",
+    "try": "Load the poison-reverse example, remove a link, and compare convergence with and without mitigation."
   },
   {
     "slug": "streamguard",
@@ -105,7 +110,8 @@
     "demo": "https://bsse23-060.github.io/streamguard/",
     "thumbnail": "./assets/streamguard.png",
     "update": "Five-seed sensitivity study, one-to-one incident matching, missing-data streak handling and onset delay.",
-    "revision": "36c129e3f8a2d25eea01a8c4cade7bbce783bd77"
+    "revision": "36c129e3f8a2d25eea01a8c4cade7bbce783bd77",
+    "try": "Replay a simulated incident; compare flagged points, episode detection and missing-data behavior."
   },
   {
     "slug": "queuelab",
@@ -123,7 +129,8 @@
     "demo": "https://bsse23-060.github.io/queuelab/",
     "thumbnail": "./assets/queuelab.png",
     "update": "Explicit fenced lease renewal; 22-event audit trace and 13 tests including concurrent claims.",
-    "revision": "68d8c8f836f718a8b4e1ddc3e8a9746c1537c6a3"
+    "revision": "68d8c8f836f718a8b4e1ddc3e8a9746c1537c6a3",
+    "try": "Step through lease expiry; follow the stale worker and the successful replacement claim."
   },
   {
     "slug": "contractforge",
@@ -141,7 +148,8 @@
     "demo": "https://bsse23-060.github.io/contractforge/",
     "thumbnail": "./assets/contractforge.png",
     "update": "Run a candidate contract against fixtures, inspect three deliberate regressions and export exact tested snapshots.",
-    "revision": "e72c019c294c846b4c6267f5a155fa985e07c83c"
+    "revision": "e72c019c294c846b4c6267f5a155fa985e07c83c",
+    "try": "Run the candidate contract against fixtures and inspect an unexpected verdict."
   },
   {
     "slug": "lineagelab",
@@ -159,7 +167,8 @@
     "demo": "https://bsse23-060.github.io/lineagelab/",
     "thumbnail": "./assets/lineagelab.png",
     "update": "Search individual output rows and trace source record IDs, including retained duplicate provenance.",
-    "revision": "6f93813feb186cba54a46a56f3f646f3fe90a88a"
+    "revision": "6f93813feb186cba54a46a56f3f646f3fe90a88a",
+    "try": "Select a mart row, trace its source IDs, and inspect a quarantined or unmatched order."
   },
   {
     "slug": "timeweave",
@@ -177,6 +186,7 @@
     "demo": "https://bsse23-060.github.io/timeweave/",
     "thumbnail": "./assets/timeweave.png",
     "update": "Import custom timetable JSON; recompute both solvers and reject malformed inputs without replacing the current problem.",
-    "revision": "459339a9ca9ecd2f1ec9ab14bc973df5f17355a1"
+    "revision": "459339a9ca9ecd2f1ec9ab14bc973df5f17355a1",
+    "try": "Load the greedy-trap problem and compare schedules; inspect which hard constraints blocked placement."
   }
 ]

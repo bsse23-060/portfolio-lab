@@ -18,6 +18,16 @@ try:
         page.goto(url)
         expect(page.locator('.project')).to_have_count(10)
         expect(page.locator('.project-update')).to_have_count(10)
+        expect(page.locator('.try')).to_have_count(10)
+        page.get_by_role('button',name='Can a model be trusted?',exact=False).focus()
+        page.keyboard.press('Enter')
+        expect(page.locator('.project')).to_have_count(4)
+        assert 'category=Applied+ML' in page.url
+        assert page.evaluate('document.activeElement.id')=='projects'
+        page.reload()
+        expect(page.locator('.project')).to_have_count(4)
+        page.get_by_role('button',name='All',exact=True).click()
+        expect(page.locator('.project')).to_have_count(10)
         page.get_by_role('searchbox').fill('lease renewal')
         expect(page.locator('.project')).to_have_count(1)
         assert '/commit/' in page.get_by_role('link',name='View QueueLab tested revision').get_attribute('href')
@@ -35,8 +45,12 @@ try:
         expect(page.locator('.project')).to_have_count(10)
         if os.getenv('CAPTURE')=='1':
             (root/'docs').mkdir(exist_ok=True)
+            page.evaluate("document.activeElement.blur(); window.scrollTo(0,0)")
             page.screenshot(path=root/'docs'/'preview.png',full_page=False)
         page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        assert page.locator('.filters button').first.bounding_box()['height']>=44
+        page.set_viewport_size({'width':320,'height':680})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         assert not errors,errors
         assert not external,external
