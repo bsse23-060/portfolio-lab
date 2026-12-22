@@ -13,7 +13,9 @@
     "scope": "450 held-out UCI digit images; internal stratified split, not validated on arbitrary freehand drawings.",
     "repo": "https://github.com/bsse23-060/glyphlens/",
     "demo": "https://bsse23-060.github.io/glyphlens/",
-    "thumbnail": "./assets/glyphlens.png"
+    "thumbnail": "./assets/glyphlens.png",
+    "update": "Keyboard-accessible digit editor; per-class precision, recall and support.",
+    "revision": "75b0a10b2eb6722c4f2974c2793170148cc6898f"
   },
   {
     "slug": "demandcast",
@@ -29,7 +31,9 @@
     "scope": "184 historical UCI holdout days; modest improvement, not a contemporary or calibrated forecasting service.",
     "repo": "https://github.com/bsse23-060/demandcast/",
     "demo": "https://bsse23-060.github.io/demandcast/",
-    "thumbnail": "./assets/demandcast.png"
+    "thumbnail": "./assets/demandcast.png",
+    "update": "Monthly error and block-bootstrap audit: intervals span zero, so the modest mean advantage is uncertain.",
+    "revision": "a72c1bd0e2c3d8300ef0faa683950b4dc17b2869"
   },
   {
     "slug": "modelshift",
@@ -45,7 +49,9 @@
     "scope": "Synthetic reference: 77.4% accuracy; concept-only 47.4% with identical stable inputs. No external validation.",
     "repo": "https://github.com/bsse23-060/modelshift/",
     "demo": "https://bsse23-060.github.io/modelshift/",
-    "thumbnail": "./assets/modelshift.png"
+    "thumbnail": "./assets/modelshift.png",
+    "update": "Brier score, expected calibration error and reliability bins; current outcome quality hidden when labels are delayed.",
+    "revision": "26f9a5b9ff85b632b81ab43f42ee5ca9f939088c"
   },
   {
     "slug": "rubriclens",
@@ -61,7 +67,9 @@
     "scope": "Small synthetic benchmark; stress cases expose failures and no result is a validated final grade.",
     "repo": "https://github.com/bsse23-060/rubriclens/",
     "demo": "https://bsse23-060.github.io/rubriclens/",
-    "thumbnail": "./assets/rubriclens.png"
+    "thumbnail": "./assets/rubriclens.png",
+    "update": "Resume local assessment reports; recompute model outputs and reviewer completion totals instead of trusting saved scores.",
+    "revision": "63049f93a54cdbdebb40ba1fa9fd696a2ed7bcbd"
   },
   {
     "slug": "routescope",
@@ -77,7 +85,9 @@
     "scope": "Synthetic weighted graphs; tests include 40 seeded graphs. Not a full OSPF or RIP protocol simulator.",
     "repo": "https://github.com/bsse23-060/routescope/",
     "demo": "https://bsse23-060.github.io/routescope/",
-    "thumbnail": "./assets/routescope.png"
+    "thumbnail": "./assets/routescope.png",
+    "update": "Poison reverse failure comparison: plain 12 rounds / 9 looping rounds vs 3 / 0 in the matched example.",
+    "revision": "eb31c959c7bcc1d7f9f78ee45e52efee69afce65"
   },
   {
     "slug": "streamguard",
@@ -93,7 +103,9 @@
     "scope": "Single labeled synthetic fixture, 542 scored readings; separate episode behaviour and no real-world deployment evidence.",
     "repo": "https://github.com/bsse23-060/streamguard/",
     "demo": "https://bsse23-060.github.io/streamguard/",
-    "thumbnail": "./assets/streamguard.png"
+    "thumbnail": "./assets/streamguard.png",
+    "update": "Five-seed sensitivity study, one-to-one incident matching, missing-data streak handling and onset delay.",
+    "revision": "36c129e3f8a2d25eea01a8c4cade7bbce783bd77"
   },
   {
     "slug": "queuelab",
@@ -105,11 +117,13 @@
       "SQLite WAL",
       "Concurrency"
     ],
-    "result": "11 tests; 12-way claim race",
+    "result": "13 tests; 12-way claim race",
     "scope": "Synthetic operations and persisted audit events; SQLite one-writer constraints, no exactly-once external-side-effect guarantee.",
     "repo": "https://github.com/bsse23-060/queuelab/",
     "demo": "https://bsse23-060.github.io/queuelab/",
-    "thumbnail": "./assets/queuelab.png"
+    "thumbnail": "./assets/queuelab.png",
+    "update": "Explicit fenced lease renewal; 22-event audit trace and 13 tests including concurrent claims.",
+    "revision": "68d8c8f836f718a8b4e1ddc3e8a9746c1537c6a3"
   },
   {
     "slug": "contractforge",
@@ -125,7 +139,9 @@
     "scope": "Deliberately constructed examples; custom JSON Schema-inspired subset, not full OpenAPI compliance or a live scanner.",
     "repo": "https://github.com/bsse23-060/contractforge/",
     "demo": "https://bsse23-060.github.io/contractforge/",
-    "thumbnail": "./assets/contractforge.png"
+    "thumbnail": "./assets/contractforge.png",
+    "update": "Run a candidate contract against fixtures, inspect three deliberate regressions and export exact tested snapshots.",
+    "revision": "e72c019c294c846b4c6267f5a155fa985e07c83c"
   },
   {
     "slug": "lineagelab",
@@ -141,7 +157,9 @@
     "scope": "Invented retail fixture: seven cross-table quarantines, one unmatched order; no real business data.",
     "repo": "https://github.com/bsse23-060/lineagelab/",
     "demo": "https://bsse23-060.github.io/lineagelab/",
-    "thumbnail": "./assets/lineagelab.png"
+    "thumbnail": "./assets/lineagelab.png",
+    "update": "Search individual output rows and trace source record IDs, including retained duplicate provenance.",
+    "revision": "6f93813feb186cba54a46a56f3f646f3fe90a88a"
   },
   {
     "slug": "timeweave",
@@ -157,6 +175,8 @@
     "scope": "Small synthetic timetable; actual optimality/infeasibility proofs only within the declared model and search budget.",
     "repo": "https://github.com/bsse23-060/timeweave/",
     "demo": "https://bsse23-060.github.io/timeweave/",
-    "thumbnail": "./assets/timeweave.png"
+    "thumbnail": "./assets/timeweave.png",
+    "update": "Import custom timetable JSON; recompute both solvers and reject malformed inputs without replacing the current problem.",
+    "revision": "459339a9ca9ecd2f1ec9ab14bc973df5f17355a1"
   }
 ]

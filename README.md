@@ -11,3 +11,7 @@ Each linked project contains its own methodology, reproducible results, CI and l
 Run locally: `python -m http.server 4180 --bind 127.0.0.1` and open http://127.0.0.1:4180. Run `npm test` to verify unique project slugs, canonical links, local screenshots and data structure. No compilation or paid service required. Optional browser test: `python -m pip install playwright==1.62.0`, `python -m playwright install chromium`, then `python tests/browser.py`; CI runs both suites.
 
 The catalogue uses an original publication-style layout inspired by project directories, with accessible category filters and local screenshot assets. Code viewable; no separate code license selected.
+
+## Project revisions
+
+Each card links to the project source and live demo plus the exact tested improvement commit. The change descriptions identify real implemented features, not contribution count or personal authorship. Data and benchmark scope remain explicit.
