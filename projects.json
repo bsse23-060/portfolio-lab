@@ -128,8 +128,8 @@
     "repo": "https://github.com/bsse23-060/queuelab/",
     "demo": "https://bsse23-060.github.io/queuelab/",
     "thumbnail": "./assets/queuelab.png",
-    "update": "Reject invalid DB and oversize inputs; verify actual CLI lifecycle and lease renewal with stricter CSP.",
-    "revision": "c6a4a1bc319be22caac3d08fb0a83077c2f5dc38",
+    "update": "Reject invalid DB and oversize inputs; verify actual CLI lifecycle, lease renewal and favicon with stricter CSP.",
+    "revision": "52d36e5bc70cc40a5ccfafd954c03c93ccf6ce1a",
     "try": "Jump to the expired-worker case, navigate exact transaction sequence, then export one job's audit evidence."
   },
   {

@@ -17,3 +17,11 @@ test('untrusted URL filters fall back and bound query; case-insensitive search',
   assert.equal(filterProjects(p,'All',' QUEUELAB ')[0].slug,'queuelab');
   assert.equal(filterProjects(p,'Applied ML','queue').length,0);
 });
+
+test('deployment manifest includes all 20 unique owned repositories and canonical URLs',()=>{
+  const listed=JSON.parse(fs.readFileSync(new URL('../deployments.json',import.meta.url),'utf8'));
+  assert.equal(listed.length,20);assert.equal(new Set(listed.map(x=>x.name)).size,20);
+  for(const x of listed){assert.match(x.name,/^[A-Za-z0-9_-]+$/);assert.ok(['main','gh-pages'].includes(x.branch));assert.equal(x.demo,'https://bsse23-060.github.io/'+x.name+'/');}
+  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  for(const x of listed.filter(x=>!p.some(y=>y.slug===x.name)&&x.name!=='portfolio-lab'))assert.ok(html.includes('href="'+x.demo+'"'),x.name);
+});

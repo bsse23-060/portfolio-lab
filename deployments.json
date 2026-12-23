@@ -1,0 +1,102 @@
+[
+  {
+    "name": "glyphlens",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/glyphlens/"
+  },
+  {
+    "name": "demandcast",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/demandcast/"
+  },
+  {
+    "name": "modelshift",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/modelshift/"
+  },
+  {
+    "name": "rubriclens",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/rubriclens/"
+  },
+  {
+    "name": "routescope",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/routescope/"
+  },
+  {
+    "name": "streamguard",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/streamguard/"
+  },
+  {
+    "name": "queuelab",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/queuelab/"
+  },
+  {
+    "name": "contractforge",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/contractforge/"
+  },
+  {
+    "name": "lineagelab",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/lineagelab/"
+  },
+  {
+    "name": "timeweave",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/timeweave/"
+  },
+  {
+    "name": "Aurex26--ITU-AI-HACKATHON--Saram",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/Aurex26--ITU-AI-HACKATHON--Saram/"
+  },
+  {
+    "name": "ML-work",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/ML-work/"
+  },
+  {
+    "name": "Multi-Modal-Human-Detection-System",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/Multi-Modal-Human-Detection-System/"
+  },
+  {
+    "name": "coffee-ordering-system",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/coffee-ordering-system/"
+  },
+  {
+    "name": "Movie-and-season-streaming-website",
+    "branch": "gh-pages",
+    "demo": "https://bsse23-060.github.io/Movie-and-season-streaming-website/"
+  },
+  {
+    "name": "Saram_Flyrank1",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/Saram_Flyrank1/"
+  },
+  {
+    "name": "SDA-Project",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/SDA-Project/"
+  },
+  {
+    "name": "SQE-Assignment2",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/SQE-Assignment2/"
+  },
+  {
+    "name": "StudyEase",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/StudyEase/"
+  },
+  {
+    "name": "portfolio-lab",
+    "branch": "main",
+    "demo": "https://bsse23-060.github.io/portfolio-lab/"
+  }
+]

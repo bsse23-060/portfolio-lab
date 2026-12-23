@@ -25,3 +25,7 @@ References: [GitHub portfolio and README guidance](https://docs.github.com/en/ac
 ## Reliability and safe links
 
 The browser validates each card's required fields, unique slug, same-account GitHub URLs, local screenshot and exact revision before rendering. Failed data loads show a retry and preserve filters rather than implying an empty result. JavaScript-disabled visitors can still open the repository list. Unit and browser tests cover malformed data, unsafe links, invalid URL filters and recovery from a simulated HTTP failure.
+
+## Earlier repositories and deployment checks
+
+The catalogue also links nine earlier projects and coursework demonstrations, distinguishing native/backend implementations from scoped browser demos. See the Earlier work section on the live catalogue. Run `python scripts/check_deployments.py` for an optional HTTP and default-branch README check across all 20 owned projects. A successful HTTP check alone is not evidence of complete application functionality.

@@ -18,6 +18,8 @@ try:
         page.goto(url)
         expect(page.locator('.project')).to_have_count(10)
         expect(page.locator('.project-update')).to_have_count(10)
+        expect(page.locator('.earlier-card')).to_have_count(9)
+        expect(page.get_by_role('link',name='Open StudyEase live demo')).to_have_attribute('href','https://bsse23-060.github.io/StudyEase/')
         expect(page.locator('.try')).to_have_count(10)
         page.get_by_role('button',name='Can a model be trusted?',exact=False).focus()
         page.keyboard.press('Enter')
