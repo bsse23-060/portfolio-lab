@@ -14,8 +14,8 @@
     "repo": "https://github.com/bsse23-060/glyphlens/",
     "demo": "https://bsse23-060.github.io/glyphlens/",
     "thumbnail": "./assets/glyphlens.png",
-    "update": "Corrected browser regression timing for asynchronous occlusion controls; exact CI now passes.",
-    "revision": "99614544ea2ff2b6a71d6aa3ddcd109c211c9d86",
+    "update": "Preserves keyboard focus after selecting a gallery sample and tests repeated inspection.",
+    "revision": "a809e381b28cf69809b489900ed56f04595bbbee",
     "try": "Load a held-out digit, compare the classifiers, and inspect one-pixel occlusion sensitivity."
   },
   {
@@ -33,8 +33,8 @@
     "repo": "https://github.com/bsse23-060/demandcast/",
     "demo": "https://bsse23-060.github.io/demandcast/",
     "thumbnail": "./assets/demandcast.png",
-    "update": "Data loading guards prevent stale or invalid forecast interactions; recover safely on fetch failure.",
-    "revision": "a79c0fba9d6e22ef87f2f186509994787b284cbb",
+    "update": "Corrects forecast chart pointer mapping under SVG letterboxing and respects reduced motion.",
+    "revision": "11c0e20e7adaf64df6e67ba22ff77e5ad49d9c66",
     "try": "Inspect over- and under-forecast errors, then open the biggest missed day and compare against the baseline."
   },
   {
@@ -52,8 +52,8 @@
     "repo": "https://github.com/bsse23-060/modelshift/",
     "demo": "https://bsse23-060.github.io/modelshift/",
     "thumbnail": "./assets/modelshift.png",
-    "update": "Keyboard focus remains on the selected monitoring control through heatmap updates.",
-    "revision": "7a9bfcc6a57c707e9a276083ba09be8b2337220b",
+    "update": "Uses actual reference-distribution PSI intervals in the monitoring explanation.",
+    "revision": "a125259d343e106606b6c544913728fb025b5850",
     "try": "Compare stable and concept-only windows, inspect the PSI bins, then hide outcome labels."
   },
   {
@@ -71,8 +71,8 @@
     "repo": "https://github.com/bsse23-060/rubriclens/",
     "demo": "https://bsse23-060.github.io/rubriclens/",
     "thumbnail": "./assets/rubriclens.png",
-    "update": "Asynchronous source and report uploads cannot overwrite newer assessment edits.",
-    "revision": "e22f0ac13e360889706ed38afc0a0b15685089a5",
+    "update": "Repeated evaluation preserves human reviewer decisions and rejects missing rubric labels.",
+    "revision": "5e1d3167e386d3526783ae8e3136d1e581a8e888",
     "try": "Assess a sample answer, inspect a criterion explanation, and compare accuracy/coverage at fixed thresholds."
   },
   {
@@ -90,8 +90,8 @@
     "repo": "https://github.com/bsse23-060/routescope/",
     "demo": "https://bsse23-060.github.io/routescope/",
     "thumbnail": "./assets/routescope.png",
-    "update": "Invalid topology changes roll back safely, SVG keyboard focus persists and local server denies private files.",
-    "revision": "d9000244207f5e6a58b78739ee12dcb778eaf334",
+    "update": "Delayed topology file imports cannot overwrite newer user edits; regression-tested.",
+    "revision": "ac9058e6e43c10a9a0d4a8eeed8b37f886062f84",
     "try": "Load the poison-reverse example, remove a link, compare convergence and restore a saved topology."
   },
   {
@@ -109,8 +109,8 @@
     "repo": "https://github.com/bsse23-060/streamguard/",
     "demo": "https://bsse23-060.github.io/streamguard/",
     "thumbnail": "./assets/streamguard.png",
-    "update": "Transport freshness uses arrival time; detector configuration is validated and injection provenance is precise.",
-    "revision": "0ddb4ccc47de3f9537519cc3f569b2ae1921166f",
+    "update": "Engine-generated metadata cannot be spoofed by input; newly registered devices time out correctly.",
+    "revision": "856b5ce6a2b6b29bf53c11295663d4a8d321c4f6",
     "try": "Replay a fault and adjust the live threshold to inspect point flags, incidents and missing-data handling."
   },
   {
@@ -123,13 +123,13 @@
       "SQLite WAL",
       "Concurrency"
     ],
-    "result": "19 tests; 12-way claim race",
+    "result": "21 tests; 12-way claim race",
     "scope": "Synthetic operations and persisted audit events; SQLite one-writer constraints, no exactly-once external-side-effect guarantee.",
     "repo": "https://github.com/bsse23-060/queuelab/",
     "demo": "https://bsse23-060.github.io/queuelab/",
     "thumbnail": "./assets/queuelab.png",
-    "update": "Reject invalid DB and oversize inputs; verify actual CLI lifecycle, lease renewal and favicon with stricter CSP.",
-    "revision": "52d36e5bc70cc40a5ccfafd954c03c93ccf6ce1a",
+    "update": "Rejects ambiguous JSON identity and malformed worker claim handles; lease renewal and replay remain regression-tested.",
+    "revision": "9252a848c64600acd71d2aaf124156b3f9659d9a",
     "try": "Jump to the expired-worker case, navigate exact transaction sequence, then export one job's audit evidence."
   },
   {
@@ -147,8 +147,8 @@
     "repo": "https://github.com/bsse23-060/contractforge/",
     "demo": "https://bsse23-060.github.io/contractforge/",
     "thumbnail": "./assets/contractforge.png",
-    "update": "Bound JSON parsing and reject non-finite or unsafe numeric inputs before evaluating evidence.",
-    "revision": "b41a71341308461066d47b9795857f6b9604e0a4",
+    "update": "Rejects duplicate JSON member names, including escaped aliases, to avoid last-value ambiguity.",
+    "revision": "2a1afd8eac141475c06943f9d5759910f8525d18",
     "try": "Run the candidate contract against fixtures; change an input and verify that stale verdicts cannot be exported."
   },
   {
@@ -166,8 +166,8 @@
     "repo": "https://github.com/bsse23-060/lineagelab/",
     "demo": "https://bsse23-060.github.io/lineagelab/",
     "thumbnail": "./assets/lineagelab.png",
-    "update": "Mitigate CSV formula injection, prevent accidental CLI output overwrites and bound input size.",
-    "revision": "b945520af266d44e8b1b9fd3dd92ce76dead783a",
+    "update": "Invalid candidate CSVs cannot replace active valid sources or invalidate prior exports.",
+    "revision": "bc2c15010ffc49d90ae99a9d9a8c774998b1d76c",
     "try": "Trace an output row to source IDs; edit a setting and inspect the message before recomputing."
   },
   {
@@ -185,8 +185,8 @@
     "repo": "https://github.com/bsse23-060/timeweave/",
     "demo": "https://bsse23-060.github.io/timeweave/",
     "thumbnail": "./assets/timeweave.png",
-    "update": "Background solver supports cancellation and revision-safe results; validates assignments and restricts local server paths.",
-    "revision": "e107a7296be0a4f604ba01fe2d1a28916d1b7102",
+    "update": "Preserves keyboard focus in inspectors and prevents stale imports replacing new constraints.",
+    "revision": "2af91bb3410cb33ab13e5cd10ffcfdc12b1021ff",
     "try": "Load the greedy-trap example, change a constraint, and solve again before exporting a current schedule."
   }
 ]

@@ -28,6 +28,6 @@ The browser validates each card's required fields, unique slug, same-account Git
 
 ## Earlier repositories and deployment checks
 
-The catalogue also links nine earlier projects and coursework demonstrations, distinguishing native/backend implementations from scoped browser demos. See the Earlier work section on the live catalogue. Run `python scripts/check_deployments.py` for an optional HTTP and default-branch README check across all 20 owned projects. A successful HTTP check alone is not evidence of complete application functionality.
+The catalogue also links nine earlier projects and coursework demonstrations, distinguishing native/backend implementations from scoped browser demos. See the Earlier work section on the live catalogue. Run `python scripts/check_deployments.py` for an optional HTTP and default-branch README check across all 20 public project repositories (excluding the profile-only README repository and private coursework). A successful HTTP check alone is not evidence of complete application functionality.
 
 Both featured and earlier sections include labeled search controls; earlier projects remain searchable even if featured data is unavailable. Search matches words independent of order and normalizes punctuation and accents. A successful retry restores keyboard focus to featured search. Regression tests exercise both sections and failure recovery.
