@@ -6,7 +6,7 @@ test('each project names a meaningful improvement and exact source revision',()=
 
 test('every card offers a concrete experiment',()=>{for(const x of p)assert.ok(x.try.length>40);});
 
-import {validateProjects, readFilters, filterProjects} from '../catalogue.mjs';
+import {validateProjects, readFilters, filterProjects, matchesQuery} from '../catalogue.mjs';
 test('runtime catalogue validation rejects invalid, duplicate and unsafe records',()=>{
   assert.equal(validateProjects(p).length,10);
   for(const bad of [null,{},[],[p[0],p[0]],[{...p[0],repo:'javascript:alert(1)'}],[{...p[0],demo:'https://evil.test/'}],[{...p[0],thumbnail:'../../private.png'}],[{...p[0],tech:[1,2]}],[{...p[0],revision:'bad'}]])assert.throws(()=>validateProjects(bad));
@@ -25,3 +25,5 @@ test('deployment manifest includes all 20 unique owned repositories and canonica
   const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
   for(const x of listed.filter(x=>!p.some(y=>y.slug===x.name)&&x.name!=='portfolio-lab'))assert.ok(html.includes('href="'+x.demo+'"'),x.name);
 });
+
+test('word search ignores order, accents and punctuation; categories searchable',()=>{assert.ok(matchesQuery(['Caf\u00e9 ordering system'],'ORDERING cafe'));assert.ok(matchesQuery(['data-flow'],'flow data'));assert.ok(!matchesQuery(['data-flow'],'queue flow'));assert.equal(filterProjects(p,'All','queue lab')[0].slug,'queuelab');assert.equal(filterProjects(p,'All','Applied ML').length,4);});

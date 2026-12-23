@@ -18,7 +18,13 @@ export function readFilters(href) {
   const cat=u.searchParams.get('category');
   return {category:CATEGORIES.includes(cat)?cat:'All',query:(u.searchParams.get('q')||'').slice(0,200)};
 }
+// Search each word independently so reversed word order and punctuation work.
+const normalized=value=>String(value).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+export function matchesQuery(parts,query) {
+  const words=normalized(query).split(/\s+/).filter(Boolean);
+  const haystack=normalized(parts.join(' '));
+  return words.every(word=>haystack.includes(word));
+}
 export function filterProjects(projects,category,query) {
-  const q=query.trim().toLowerCase();
-  return projects.filter(p=>(category==='All'||p.category===category)&&(!q||[p.title,p.summary,p.result,p.scope,p.update,p.try,...p.tech].join(' ').toLowerCase().includes(q)));
+  return projects.filter(p=>(category==='All'||p.category===category)&&matchesQuery([p.title,p.slug,p.category,p.summary,p.result,p.scope,p.update,p.try,...p.tech],query));
 }
