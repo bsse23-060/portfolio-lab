@@ -54,6 +54,18 @@ try:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         assert not errors,errors
         assert not external,external
+        fail=browser.new_page(viewport={'width':390,'height':844})
+        fail.route('**/projects.json',lambda route:route.fulfill(status=503,body='unavailable'))
+        fail.goto(url+'?category=Applied+ML&q=digit')
+        expect(fail.get_by_text('Could not load the project catalogue. Your filters are preserved.')).to_be_visible()
+        expect(fail.get_by_role('searchbox')).to_be_disabled()
+        expect(fail.locator('.project')).to_have_count(0)
+        fail.unroute('**/projects.json')
+        fail.get_by_role('button',name='Retry loading').click()
+        expect(fail.get_by_role('searchbox')).to_be_enabled()
+        expect(fail.locator('.project')).to_have_count(1)
+        assert fail.locator('.project h3').inner_text()=='GlyphLens'
+        expect(fail.locator('#load-error')).to_be_hidden()
         browser.close()
 finally:server.shutdown()
 print('Browser: ten cards, category filtering, search, clear filters, verified link and mobile width passed.')

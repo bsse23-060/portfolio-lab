@@ -21,3 +21,7 @@ Each card links to the project source and live demo plus the exact tested improv
 Three entry paths group projects by practical questions; every card provides a concrete interaction to try before reading the technical evidence. Category/search filters persist in the URL for sharing. The design follows selected guidance on visible labels and pointer target size. Automated mobile and keyboard checks demonstrate specific behaviors, not full WCAG conformance.
 
 References: [GitHub portfolio and README guidance](https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume), [W3C WCAG 2.2 target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum), [W3C labels and instructions](https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions).
+
+## Reliability and safe links
+
+The browser validates each card's required fields, unique slug, same-account GitHub URLs, local screenshot and exact revision before rendering. Failed data loads show a retry and preserve filters rather than implying an empty result. JavaScript-disabled visitors can still open the repository list. Unit and browser tests cover malformed data, unsafe links, invalid URL filters and recovery from a simulated HTTP failure.

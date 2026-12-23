@@ -5,3 +5,15 @@ test('all card claims are qualified by scope',()=>{for(const x of p)assert.ok(x.
 test('each project names a meaningful improvement and exact source revision',()=>{assert.equal(p.length,10);for(const x of p){assert.ok(x.update.length>35);assert.match(x.revision,/^[a-f0-9]{40}$/);}});
 
 test('every card offers a concrete experiment',()=>{for(const x of p)assert.ok(x.try.length>40);});
+
+import {validateProjects, readFilters, filterProjects} from '../catalogue.mjs';
+test('runtime catalogue validation rejects invalid, duplicate and unsafe records',()=>{
+  assert.equal(validateProjects(p).length,10);
+  for(const bad of [null,{},[],[p[0],p[0]],[{...p[0],repo:'javascript:alert(1)'}],[{...p[0],demo:'https://evil.test/'}],[{...p[0],thumbnail:'../../private.png'}],[{...p[0],tech:[1,2]}],[{...p[0],revision:'bad'}]])assert.throws(()=>validateProjects(bad));
+});
+test('untrusted URL filters fall back and bound query; case-insensitive search',()=>{
+  assert.deepEqual(readFilters('https://example.test/?category=bogus&q='+'x'.repeat(250)),{category:'All',query:'x'.repeat(200)});
+  assert.equal(filterProjects(p,'Applied ML','').length,4);
+  assert.equal(filterProjects(p,'All',' QUEUELAB ')[0].slug,'queuelab');
+  assert.equal(filterProjects(p,'Applied ML','queue').length,0);
+});
