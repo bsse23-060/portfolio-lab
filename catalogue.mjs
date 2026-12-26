@@ -13,6 +13,8 @@ export function validateProjects(input) {
   }
   return input;
 }
+export function readEarlierFilter(href){return (new URL(href).searchParams.get('earlier')||'').slice(0,200);}
+export function writeEarlierFilter(href,query){const u=new URL(href),q=query.trim().slice(0,200);if(q)u.searchParams.set('earlier',q);else u.searchParams.delete('earlier');return u;}
 export function readFilters(href) {
   const u=new URL(href);
   const cat=u.searchParams.get('category');

@@ -1,4 +1,4 @@
-import {CATEGORIES as cats, validateProjects, readFilters, filterProjects, matchesQuery} from './catalogue.mjs';
+import {CATEGORIES as cats, validateProjects, readFilters, filterProjects, matchesQuery, readEarlierFilter, writeEarlierFilter} from './catalogue.mjs';
 const $=id=>document.getElementById(id);const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};let projects=[],category='All',state='loading';
 function card(p,i){const a=make('article',undefined,'project'),head=make('div',undefined,'cardhead'),tag=make('span',p.category,'tag'),num=make('span',('0'+(i+1)).slice(-2),'num');head.append(tag,num);const fig=make('figure',undefined,'thumbnail'),img=make('img');img.src=p.thumbnail;img.alt=p.title+' interface screenshot';img.loading='lazy';fig.append(img);const body=make('div',undefined,'cardbody');body.append(make('h3',p.title),make('p',p.summary));const tech=make('ul',undefined,'tech');p.tech.forEach(t=>tech.append(make('li',t)));body.append(tech);const task=make('div',undefined,'try');task.append(make('strong','Try this'),make('p',p.try));body.append(task);const result=make('div',undefined,'result');result.append(make('strong',p.result),make('span',p.scope));body.append(result);const update=make('div',undefined,'project-update'),caption=make('strong','Latest improvement'),text=make('p',p.update),revision=make('a','View tested revision');revision.href=p.repo+'commit/'+p.revision;revision.setAttribute('aria-label','View '+p.title+' tested revision');update.append(caption,text,revision);body.append(update);const links=make('div',undefined,'cardlinks'),demo=make('a','Open live demo ↗','primary'),repo=make('a','Source & methods ↗');demo.href=p.demo;repo.href=p.repo;demo.setAttribute('aria-label','Open '+p.title+' live demo');repo.setAttribute('aria-label','Read '+p.title+' source and methods');links.append(demo,repo);body.append(links);a.append(head,fig,body);return a;}
 const initial=readFilters(location.href);category=initial.category;$('search').value=initial.query;
@@ -25,8 +25,10 @@ $('retry').addEventListener('click',async()=>{await loadProjects();if(state==='r
 // The earlier projects stay available even if featured JSON fails or JS is disabled.
 const earlierCards=[...document.querySelectorAll('.earlier-card')];
 const earlierSearch=$('earlier-search');
+earlierSearch.value=readEarlierFilter(location.href);
 function renderEarlier(){
   const q=earlierSearch.value.trim();let visible=0;
+  history.replaceState(null,'',writeEarlierFilter(location.href,q));
   for(const card of earlierCards){
     card.hidden=!matchesQuery([card.querySelector('h3').textContent,card.querySelector('p').textContent,card.querySelector('.label').textContent,...[...card.querySelectorAll('a')].map(a=>a.getAttribute('href'))],q);
     if(!card.hidden)visible++;

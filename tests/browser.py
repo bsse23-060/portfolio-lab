@@ -26,11 +26,16 @@ try:
         expect(page.locator('.earlier-card:visible')).to_have_count(1)
         expect(page.get_by_role('link',name='Open Coffee Ordering live demo')).to_be_visible()
         expect(page.locator('#earlier-shown')).to_have_text('1 of 9 earlier projects')
+        assert 'earlier=coffee+ordering' in page.url
+        page.reload()
+        expect(page.get_by_role('searchbox',name='Search earlier projects')).to_have_value('coffee ordering')
+        expect(page.locator('.earlier-card:visible')).to_have_count(1)
         older.fill('not a real entry')
         expect(page.locator('#earlier-empty')).to_be_visible()
         page.get_by_role('button',name='Clear earlier search').click()
         expect(page.locator('.earlier-card:visible')).to_have_count(9)
         expect(older).to_be_focused()
+        assert 'earlier=' not in page.url
         page.get_by_role('button',name='Can a model be trusted?',exact=False).focus()
         page.keyboard.press('Enter')
         expect(page.locator('.project')).to_have_count(4)
