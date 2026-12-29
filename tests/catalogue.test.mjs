@@ -51,3 +51,16 @@ test('earlier cards link exact tested source and separate Pages revisions',()=>{
  assert.ok(html.includes('GitHub Pages hosts the offline study planner only.'));
  assert.ok(!html.includes('previously empty repository'));
 });
+
+test('earlier releases distinguish native fixes, deployed archives and unresolved full LMS hosting',()=>{
+  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const cards=[...html.matchAll(/<article class="earlier-card">([\s\S]*?)<\/article>/g)].map(x=>x[1]);
+  const card=title=>cards.find(x=>x.includes('<h3>'+title+'</h3>'));
+  assert.match(card('Smart Adaptive LMS'),/Browser demo source[\s\S]+Native auth fix/);
+  assert.match(card('Smart Adaptive LMS'),/backend is not deployed/);
+  assert.match(card('PopAura Discovery'),/Library of Congress[\s\S]+Metadata only; no streaming/);
+  assert.match(card('HCI Gesture Lab'),/21-point[\s\S]+no camera/);
+  assert.match(card('StudyEase'),/launcher reliability remains under investigation/);
+  assert.match(card('StudyEase'),/3067274d06631afa2d55f358a0061fbb503f0831/);
+  assert.match(card('StudyEase'),/Last stable full CI source/);
+});

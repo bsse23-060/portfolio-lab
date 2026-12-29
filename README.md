@@ -14,7 +14,7 @@ The catalogue uses an original publication-style layout inspired by project dire
 
 ## Project revisions
 
-All 19 project cards link to the project source, live demo and exact tested improvement/source commit. For separately published Pages branches, the earlier cards also link the verified deployment commit. StudyEase's full server-backed LMS is restored in source; its GitHub Pages link is the offline planner only. The change descriptions identify real implemented features, not contribution count or personal authorship. Data and benchmark scope remain explicit.
+All 19 project cards link to the project source, live demo and exact tested improvement/source commit. For separately published Pages branches, the earlier cards also link the verified deployment commit. StudyEase's full server-backed LMS is preserved in source; its GitHub Pages link is the offline planner only. The card links a previously passing full integration build rather than claiming current launcher stability. Aurex links separate browser-demo and native-auth revisions; the native backend is not deployed. The change descriptions identify real implemented features, not contribution count or personal authorship. Data and benchmark scope remain explicit.
 
 ## Guided experiments
 
