@@ -37,3 +37,17 @@ test('earlier search links round-trip without discarding featured filters',()=>{
  assert.equal(u.hash,'#earlier');assert.equal(readEarlierFilter(writeEarlierFilter(u,'')),'');
  assert.equal(readEarlierFilter(writeEarlierFilter(href,'x'.repeat(500))).length,200);
 });
+
+test('earlier cards link exact tested source and separate Pages revisions',()=>{
+ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const cards=[...html.matchAll(/<article class="earlier-card">([\s\S]*?)<\/article>/g)];
+ assert.equal(cards.length,9);
+ for(const [,card] of cards){
+  const repo=card.match(/href="https:\/\/github\.com\/bsse23-060\/([A-Za-z0-9_-]+)\/"/)[1];
+  assert.ok(card.includes('https://bsse23-060.github.io/'+repo+'/'));
+  assert.match(card,new RegExp('https://github.com/bsse23-060/'+repo+'/commit/[a-f0-9]{40}'));
+  if(['Saram_Flyrank1','Movie-and-season-streaming-website','SQE-Assignment2'].includes(repo))assert.equal((card.match(/\/commit\//g)||[]).length,2);
+ }
+ assert.ok(html.includes('GitHub Pages hosts the offline study planner only.'));
+ assert.ok(!html.includes('previously empty repository'));
+});
