@@ -90,9 +90,9 @@
     "repo": "https://github.com/bsse23-060/routescope/",
     "demo": "https://bsse23-060.github.io/routescope/",
     "thumbnail": "./assets/routescope.png",
-    "update": "Removes routers safely, including incident links, and recomputes paths; checked against an Abilene topology and independent shortest paths.",
-    "revision": "a860d0004800062492ec11dda362993806c4fd0f",
-    "try": "Load the poison-reverse example, remove a link, compare convergence and restore a saved topology."
+    "update": "Distinguishes real forwarding loops from paths blocked by failed or removed links; explains stale route costs and per-destination forwarding status.",
+    "revision": "c8085f86ed889fa4585e2cc84f4af8ad0a2c8ec3",
+    "try": "Run the count-to-infinity lab, inspect the forwarding status column, then rewind to see precisely which failed link blocks a stale path."
   },
   {
     "slug": "streamguard",
@@ -109,9 +109,9 @@
     "repo": "https://github.com/bsse23-060/streamguard/",
     "demo": "https://bsse23-060.github.io/streamguard/",
     "thumbnail": "./assets/streamguard.png",
-    "update": "Analyzes local unlabelled temperature telemetry; validated on a real public Seattle series without synthetic-label accuracy claims.",
-    "revision": "46411fb6007ce9a7f61ee65994494cc36c9074e4",
-    "try": "Replay a fault and adjust the live threshold to inspect point flags, incidents and missing-data handling."
+    "update": "Audits arbitrary local JSON traces and exports alert reports; avoids offline alerts before a device first appears.",
+    "revision": "6f0e5bb67951e27cbd1fdecec427aa2ea2804067",
+    "try": "Load local JSON telemetry, inspect alert and transport-timeout behavior, then export an audit report."
   },
   {
     "slug": "queuelab",
@@ -147,9 +147,9 @@
     "repo": "https://github.com/bsse23-060/contractforge/",
     "demo": "https://bsse23-060.github.io/contractforge/",
     "thumbnail": "./assets/contractforge.png",
-    "update": "Validates integer tokens before JavaScript numeric coercion; rejects underflow and rounding that would disguise fractions.",
-    "revision": "a2414021406dcd348199b5eb4df08d1cd419654b",
-    "try": "Run the candidate contract against fixtures; change an input and verify that stale verdicts cannot be exported."
+    "update": "Inspects a custom request/response exchange against editable baseline and candidate contracts, validating both contracts before inspection.",
+    "revision": "afbcc912fc35d45cdf47d40bdd38f04447a31c48",
+    "try": "Edit a contract, provide a custom exchange, compare baseline and candidate verdicts, and inspect validation issues."
   },
   {
     "slug": "lineagelab",
@@ -166,9 +166,9 @@
     "repo": "https://github.com/bsse23-060/lineagelab/",
     "demo": "https://bsse23-060.github.io/lineagelab/",
     "thumbnail": "./assets/lineagelab.png",
-    "update": "Computes decimal currency totals with exact half-up cents and validates CSV limits before pipeline execution.",
-    "revision": "d52aebc346a1d309eca3a1c60133af4e84990808",
-    "try": "Trace an output row to source IDs; edit a setting and inspect the message before recomputing."
+    "update": "Filters quarantined rows by stage, key, reason or record and exports every matching rejection as CSV.",
+    "revision": "3bc1a27c0bc470fd1b3c30a4dd884b34d2573b79",
+    "try": "Run the pipeline, filter quarantine reasons, and download all matching quarantine rows for review."
   },
   {
     "slug": "timeweave",
@@ -185,8 +185,8 @@
     "repo": "https://github.com/bsse23-060/timeweave/",
     "demo": "https://bsse23-060.github.io/timeweave/",
     "thumbnail": "./assets/timeweave.png",
-    "update": "Exports complete audited timetables in spreadsheet CSV, preserving scheduled and unscheduled course evidence.",
-    "revision": "4431792a07e2857489cbb273a4fd443c00d81b2a",
-    "try": "Load the greedy-trap example, change a constraint, and solve again before exporting a current schedule."
+    "update": "Supports multiple room closures within a weekly timetable rather than limiting the experiment to a single closure.",
+    "revision": "5af76c7be677b9c99ad5871c0dd0b66f9816fa66",
+    "try": "Close multiple room slots, rerun the timetable solver, and export the audited schedule."
   }
 ]
