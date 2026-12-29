@@ -27,3 +27,13 @@ test('deployment manifest includes all 20 unique owned repositories and canonica
 });
 
 test('word search ignores order, accents and punctuation; categories searchable',()=>{assert.ok(matchesQuery(['Caf\u00e9 ordering system'],'ORDERING cafe'));assert.ok(matchesQuery(['data-flow'],'flow data'));assert.ok(!matchesQuery(['data-flow'],'queue flow'));assert.equal(filterProjects(p,'All','queue lab')[0].slug,'queuelab');assert.equal(filterProjects(p,'All','Applied ML').length,4);});
+
+import {readEarlierFilter,writeEarlierFilter} from '../catalogue.mjs';
+test('earlier search links round-trip without discarding featured filters',()=>{
+ const href='https://example.test/?category=Applied+ML&q=digit#earlier';
+ const u=writeEarlierFilter(href,'coffee ordering');
+ assert.equal(readEarlierFilter(u),'coffee ordering');
+ assert.deepEqual(readFilters(u),{category:'Applied ML',query:'digit'});
+ assert.equal(u.hash,'#earlier');assert.equal(readEarlierFilter(writeEarlierFilter(u,'')),'');
+ assert.equal(readEarlierFilter(writeEarlierFilter(href,'x'.repeat(500))).length,200);
+});
