@@ -60,7 +60,7 @@ test('earlier releases distinguish native fixes, deployed archives and unresolve
   assert.match(card('Smart Adaptive LMS'),/backend is not deployed/);
   assert.match(card('PopAura Discovery'),/Library of Congress[\s\S]+Metadata only; no streaming/);
   assert.match(card('HCI Gesture Lab'),/21-point[\s\S]+no camera/);
-  assert.match(card('StudyEase'),/launcher reliability remains under investigation/);
-  assert.match(card('StudyEase'),/3067274d06631afa2d55f358a0061fbb503f0831/);
-  assert.match(card('StudyEase'),/Last stable full CI source/);
+  assert.match(card('StudyEase'),/underlying intermittent connection-reset cause remains unconfirmed/);
+  assert.match(card('StudyEase'),/0004cd7c96458fd983c23fe3457519b0f9553e53/);
+  assert.match(card('StudyEase'),/Full LMS tested source/);
 });
